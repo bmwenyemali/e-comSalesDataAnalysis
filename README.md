@@ -19,24 +19,24 @@ This project analyzes an e-commerce sales dataset containing 3,500+ order-level 
 
 **Source:** Kaggle (2022-2024) + Synthetic data (2024-2026)
 
-| Column | Description |
-|--------|-------------|
-| Order Date | Date of the order |
-| Product Name | Name of the product |
-| Category | Product category (Electronics, Accessories, Office) |
-| Region | Geographic region (North, South, East, West) |
-| Quantity | Units ordered |
-| Sales | Total sales amount |
-| Profit | Profit from the order |
+| Column       | Description                                         |
+| ------------ | --------------------------------------------------- |
+| Order Date   | Date of the order                                   |
+| Product Name | Name of the product                                 |
+| Category     | Product category (Electronics, Accessories, Office) |
+| Region       | Geographic region (North, South, East, West)        |
+| Quantity     | Units ordered                                       |
+| Sales        | Total sales amount                                  |
+| Profit       | Profit from the order                               |
 
 ## Key Metrics
 
-| Metric | Value |
-|--------|-------|
-| Total Sales | $10.79M |
-| Total Profit | $1.96M |
-| Total Orders | 3,501 |
-| Profit Margin | 18.2% |
+| Metric        | Value   |
+| ------------- | ------- |
+| Total Sales   | $10.79M |
+| Total Profit  | $1.96M  |
+| Total Orders  | 3,501   |
+| Profit Margin | 18.2%   |
 
 ## Project Structure
 
@@ -59,6 +59,7 @@ e-comSalesDataAnalysis/
 **Libraries Used:** pandas, numpy, matplotlib, seaborn, scikit-learn, scipy
 
 **Skills Demonstrated:**
+
 - Data loading and preprocessing
 - Descriptive statistics
 - Data visualization (histograms, scatter plots, box plots, heatmaps)
@@ -75,6 +76,7 @@ e-comSalesDataAnalysis/
 ### 2. SQL Analysis (`sql_data_analysis.ipynb`)
 
 **Skills Demonstrated:**
+
 - DDL and DML operations
 - Complex queries with JOINs
 - Subqueries and CTEs
@@ -85,6 +87,7 @@ e-comSalesDataAnalysis/
 ### 3. Excel Analysis (`excel_generator.ipynb`)
 
 **Skills Demonstrated:**
+
 - VLOOKUP and INDEX-MATCH
 - SUMIF, COUNTIF, AVERAGEIF
 - Pivot tables
@@ -95,6 +98,7 @@ e-comSalesDataAnalysis/
 ### 4. Power BI Dashboard (`powerbi_template.txt`)
 
 **Skills Demonstrated:**
+
 - Power Query M code for ETL
 - DAX measures (Time Intelligence, Ranking, KPIs)
 - Data modeling (Star Schema)
@@ -106,6 +110,7 @@ e-comSalesDataAnalysis/
 ### Python/SQL Notebooks
 
 1. **Option A - Jupyter Notebook:**
+
    ```bash
    pip install pandas numpy matplotlib seaborn scikit-learn scipy openpyxl
    jupyter notebook
@@ -137,6 +142,7 @@ Run `excel_generator.ipynb` to generate the Excel file with all analysis.
 ## Visualizations
 
 The analysis includes:
+
 - Distribution plots
 - Sales trend analysis
 - Category and region comparisons
@@ -146,14 +152,14 @@ The analysis includes:
 
 ## Technologies Used
 
-| Tool | Version | Purpose |
-|------|---------|---------|
-| Python | 3.10+ | Data analysis, ML |
-| SQLite | 3.x | SQL queries |
-| Pandas | 1.4+ | Data manipulation |
-| Scikit-learn | 1.0+ | Machine learning |
-| Power BI | Desktop | Dashboards |
-| Excel | 365/2019 | Spreadsheet analysis |
+| Tool         | Version  | Purpose              |
+| ------------ | -------- | -------------------- |
+| Python       | 3.10+    | Data analysis, ML    |
+| SQLite       | 3.x      | SQL queries          |
+| Pandas       | 1.4+     | Data manipulation    |
+| Scikit-learn | 1.0+     | Machine learning     |
+| Power BI     | Desktop  | Dashboards           |
+| Excel        | 365/2019 | Spreadsheet analysis |
 
 ## Future Improvements
 

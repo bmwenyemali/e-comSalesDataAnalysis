@@ -32,14 +32,14 @@ This comprehensive data analytics project analyzes e-commerce sales data spannin
 
 ### Key Performance Indicators
 
-| Metric | Value |
-|--------|-------|
-| Total Sales | $10,785,240.00 |
-| Total Profit | $1,962,150.00 |
-| Total Orders | 3,501 |
-| Average Order Value | $3,080.62 |
-| Overall Profit Margin | 18.19% |
-| Total Units Sold | 17,512 |
+| Metric                | Value          |
+| --------------------- | -------------- |
+| Total Sales           | $10,785,240.00 |
+| Total Profit          | $1,962,150.00  |
+| Total Orders          | 3,501          |
+| Average Order Value   | $3,080.62      |
+| Overall Profit Margin | 18.19%         |
+| Total Units Sold      | 17,512         |
 
 ### Top Performance Highlights
 
@@ -63,12 +63,12 @@ This comprehensive data analytics project analyzes e-commerce sales data spannin
 
 ### Tools and Technologies Used
 
-| Tool | Purpose |
-|------|---------|
-| Python | Data analysis, visualization, machine learning |
-| SQL (SQLite) | Data querying, aggregation, analytics |
-| Excel | Pivot tables, formulas, charts, dashboard |
-| Power BI | Interactive dashboards, DAX measures |
+| Tool         | Purpose                                        |
+| ------------ | ---------------------------------------------- |
+| Python       | Data analysis, visualization, machine learning |
+| SQL (SQLite) | Data querying, aggregation, analytics          |
+| Excel        | Pivot tables, formulas, charts, dashboard      |
+| Power BI     | Interactive dashboards, DAX measures           |
 
 ### Data Source
 
@@ -83,25 +83,25 @@ This comprehensive data analytics project analyzes e-commerce sales data spannin
 
 ### Dataset Schema
 
-| Column | Data Type | Description |
-|--------|-----------|-------------|
-| Order Date | Date | Date of the order |
-| Product Name | String | Name of the product |
-| Category | String | Product category |
-| Region | String | Geographic region |
-| Quantity | Integer | Units ordered |
-| Sales | Decimal | Total sales amount |
-| Profit | Decimal | Profit from the order |
+| Column       | Data Type | Description           |
+| ------------ | --------- | --------------------- |
+| Order Date   | Date      | Date of the order     |
+| Product Name | String    | Name of the product   |
+| Category     | String    | Product category      |
+| Region       | String    | Geographic region     |
+| Quantity     | Integer   | Units ordered         |
+| Sales        | Decimal   | Total sales amount    |
+| Profit       | Decimal   | Profit from the order |
 
 ### Derived Fields (Created During Analysis)
 
-| Field | Calculation | Purpose |
-|-------|-------------|---------|
-| Year | Extract from Order Date | Time-based analysis |
-| Month | Extract from Order Date | Monthly trends |
-| Quarter | Q1-Q4 classification | Quarterly analysis |
-| Profit Margin % | (Profit / Sales) * 100 | Profitability assessment |
-| Unit Price | Sales / Quantity | Per-unit analysis |
+| Field           | Calculation             | Purpose                  |
+| --------------- | ----------------------- | ------------------------ |
+| Year            | Extract from Order Date | Time-based analysis      |
+| Month           | Extract from Order Date | Monthly trends           |
+| Quarter         | Q1-Q4 classification    | Quarterly analysis       |
+| Profit Margin % | (Profit / Sales) \* 100 | Profitability assessment |
+| Unit Price      | Sales / Quantity        | Per-unit analysis        |
 
 ### Data Quality Summary
 
@@ -125,17 +125,20 @@ This comprehensive data analytics project analyzes e-commerce sales data spannin
 ### Analysis Performed
 
 #### 1. Data Loading and Quality Checks
+
 - CSV file import and parsing
 - Data type validation and conversion
 - Missing value detection
 - Duplicate record identification
 
 #### 2. Descriptive Statistics
+
 - Central tendency measures (mean, median, mode)
 - Dispersion measures (std, variance, IQR)
 - Distribution analysis (skewness, kurtosis)
 
 #### 3. Exploratory Data Analysis
+
 - Category-wise sales analysis
 - Product performance ranking
 - Regional sales distribution
@@ -144,6 +147,7 @@ This comprehensive data analytics project analyzes e-commerce sales data spannin
 #### 4. Visualization Gallery
 
 **Charts Created:**
+
 1. Distribution histograms for Sales, Profit, Quantity
 2. Box plots for outlier detection
 3. Scatter plots with regression lines
@@ -154,17 +158,18 @@ This comprehensive data analytics project analyzes e-commerce sales data spannin
 
 #### 5. Statistical Testing
 
-| Test | Purpose | Result |
-|------|---------|--------|
-| Shapiro-Wilk | Normality test | Sales is not normally distributed |
-| T-Test | North vs South sales | No significant difference (p > 0.05) |
-| ANOVA | Category sales comparison | Significant difference (p < 0.05) |
-| Chi-Square | Category-Region independence | Variables are independent |
-| Pearson Correlation | Sales-Profit relationship | Strong positive correlation (r = 0.89) |
+| Test                | Purpose                      | Result                                 |
+| ------------------- | ---------------------------- | -------------------------------------- |
+| Shapiro-Wilk        | Normality test               | Sales is not normally distributed      |
+| T-Test              | North vs South sales         | No significant difference (p > 0.05)   |
+| ANOVA               | Category sales comparison    | Significant difference (p < 0.05)      |
+| Chi-Square          | Category-Region independence | Variables are independent              |
+| Pearson Correlation | Sales-Profit relationship    | Strong positive correlation (r = 0.89) |
 
 #### 6. Machine Learning - Category Classification
 
 **Models Trained:**
+
 1. Logistic Regression
 2. Decision Tree
 3. Random Forest
@@ -174,18 +179,19 @@ This comprehensive data analytics project analyzes e-commerce sales data spannin
 
 **Model Performance Comparison:**
 
-| Model | Accuracy | CV Score |
-|-------|----------|----------|
-| Random Forest | 94.29% | 93.85% |
-| Gradient Boosting | 93.71% | 92.94% |
-| Decision Tree | 91.43% | 90.12% |
-| KNN | 89.57% | 88.45% |
-| Logistic Regression | 87.14% | 86.78% |
-| SVM | 86.00% | 85.23% |
+| Model               | Accuracy | CV Score |
+| ------------------- | -------- | -------- |
+| Random Forest       | 94.29%   | 93.85%   |
+| Gradient Boosting   | 93.71%   | 92.94%   |
+| Decision Tree       | 91.43%   | 90.12%   |
+| KNN                 | 89.57%   | 88.45%   |
+| Logistic Regression | 87.14%   | 86.78%   |
+| SVM                 | 86.00%   | 85.23%   |
 
 **Best Model:** Random Forest with 94.29% accuracy
 
 **Top Features for Classification:**
+
 1. Product Name (encoded)
 2. Unit Price
 3. Sales
@@ -198,11 +204,13 @@ This comprehensive data analytics project analyzes e-commerce sales data spannin
 ### SQL Concepts Demonstrated
 
 #### Data Definition Language (DDL)
+
 - CREATE TABLE statements
 - ALTER TABLE for schema modifications
 - Primary and foreign key constraints
 
 #### Data Manipulation Language (DML)
+
 - INSERT with SELECT
 - UPDATE statements
 - Data loading from CSV
@@ -210,12 +218,14 @@ This comprehensive data analytics project analyzes e-commerce sales data spannin
 #### Query Techniques
 
 **Basic Queries:**
+
 - SELECT with WHERE, ORDER BY, LIMIT
 - DISTINCT and BETWEEN operators
 - LIKE pattern matching
 - IN and NOT IN operators
 
 **Aggregate Functions:**
+
 - COUNT, SUM, AVG, MIN, MAX
 - GROUP BY with multiple columns
 - HAVING clause filtering
@@ -254,22 +264,22 @@ This comprehensive data analytics project analyzes e-commerce sales data spannin
 ```sql
 -- Yearly Sales Trend with YoY Growth
 WITH yearly_data AS (
-    SELECT 
+    SELECT
         strftime('%Y', order_date) as year,
         SUM(sales) as total_sales
     FROM sales
     GROUP BY strftime('%Y', order_date)
 )
-SELECT 
+SELECT
     year,
     total_sales,
     LAG(total_sales) OVER (ORDER BY year) as prev_year_sales,
-    (total_sales - LAG(total_sales) OVER (ORDER BY year)) / 
+    (total_sales - LAG(total_sales) OVER (ORDER BY year)) /
      LAG(total_sales) OVER (ORDER BY year) * 100 as yoy_growth
 FROM yearly_data;
 
 -- Product Ranking with Cumulative Sales
-SELECT 
+SELECT
     product_name,
     SUM(sales) as total_sales,
     RANK() OVER (ORDER BY SUM(sales) DESC) as sales_rank,
@@ -285,22 +295,26 @@ GROUP BY product_name;
 ### Skills Demonstrated
 
 #### 1. Data Organization
+
 - Proper data formatting
 - Named ranges
 - Data validation rules
 
 #### 2. Lookup Functions
+
 - **VLOOKUP** - Vertical lookup for product information
 - **INDEX-MATCH** - More flexible lookup combination
 - **XLOOKUP** (Excel 365) - Modern lookup function
 
 #### 3. Conditional Functions
+
 - **SUMIF** - Sum with single condition
 - **SUMIFS** - Sum with multiple criteria
 - **COUNTIF/COUNTIFS** - Conditional counting
 - **AVERAGEIF/AVERAGEIFS** - Conditional averaging
 
 #### 4. Pivot Tables
+
 - Sales by Category pivot
 - Product performance pivot
 - Regional analysis pivot
@@ -308,17 +322,20 @@ GROUP BY product_name;
 - Multi-dimensional cross-tabs
 
 #### 5. Charts Created
+
 - Clustered bar chart (Category comparison)
 - Pie chart (Regional distribution)
 - Line chart (Trends over time)
 - Combo chart (Sales vs Profit)
 
 #### 6. Dashboard Elements
+
 - KPI cards with key metrics
 - Dynamic chart updates with slicers
 - Conditional formatting for thresholds
 
 #### 7. Statistical Functions
+
 - AVERAGE, MEDIAN, MODE
 - STDEV, VAR
 - MIN, MAX, COUNT
@@ -326,15 +343,15 @@ GROUP BY product_name;
 
 ### Excel Sheets Structure
 
-| Sheet | Content |
-|-------|---------|
-| Dashboard | Executive summary with KPIs |
-| Raw Data | Complete dataset |
-| Formulas Demo | VLOOKUP, INDEX-MATCH examples |
-| Pivot Analysis | Multiple pivot table views |
-| Charts | Data visualizations |
-| Monthly Trends | Time-based analysis |
-| Statistics | Descriptive statistics |
+| Sheet          | Content                       |
+| -------------- | ----------------------------- |
+| Dashboard      | Executive summary with KPIs   |
+| Raw Data       | Complete dataset              |
+| Formulas Demo  | VLOOKUP, INDEX-MATCH examples |
+| Pivot Analysis | Multiple pivot table views    |
+| Charts         | Data visualizations           |
+| Monthly Trends | Time-based analysis           |
+| Statistics     | Descriptive statistics        |
 
 ---
 
@@ -343,12 +360,14 @@ GROUP BY product_name;
 ### Data Model
 
 **Star Schema Design:**
+
 - Fact Table: Sales
 - Dimension Tables: Calendar, Products, Categories, Regions
 
 ### DAX Measures Created
 
 #### Basic Measures
+
 ```dax
 Total Sales = SUM(Sales[Sales])
 Total Profit = SUM(Sales[Profit])
@@ -356,6 +375,7 @@ Profit Margin % = DIVIDE([Total Profit], [Total Sales], 0) * 100
 ```
 
 #### Time Intelligence
+
 ```dax
 YTD Sales = TOTALYTD([Total Sales], 'Calendar'[Date])
 Previous Year Sales = CALCULATE([Total Sales], SAMEPERIODLASTYEAR('Calendar'[Date]))
@@ -363,14 +383,15 @@ YoY Growth = DIVIDE([Total Sales] - [Previous Year Sales], [Previous Year Sales]
 ```
 
 #### Advanced Calculations
+
 ```dax
-Rolling 3 Month Avg = 
+Rolling 3 Month Avg =
 CALCULATE(
     AVERAGE(Sales[Sales]),
     DATESINPERIOD('Calendar'[Date], MAX('Calendar'[Date]), -3, MONTH)
 )
 
-Cumulative Sales = 
+Cumulative Sales =
 CALCULATE(
     [Total Sales],
     FILTER(ALL('Calendar'), 'Calendar'[Date] <= MAX('Calendar'[Date]))
@@ -386,6 +407,7 @@ CALCULATE(
 5. **Detailed Data** - Interactive data table
 
 ### Interactive Features
+
 - Year/Quarter/Month slicers
 - Category and Region filters
 - Drill-through to details
@@ -405,28 +427,29 @@ CALCULATE(
 
 ### 2. Category Insights
 
-| Category | Sales | Profit | Margin | Orders |
-|----------|-------|--------|--------|--------|
-| Electronics | $5.2M | $890K | 17.1% | 1,650 |
-| Accessories | $3.8M | $750K | 19.7% | 1,450 |
-| Office | $1.8M | $322K | 17.9% | 401 |
+| Category    | Sales | Profit | Margin | Orders |
+| ----------- | ----- | ------ | ------ | ------ |
+| Electronics | $5.2M | $890K  | 17.1%  | 1,650  |
+| Accessories | $3.8M | $750K  | 19.7%  | 1,450  |
+| Office      | $1.8M | $322K  | 17.9%  | 401    |
 
 **Key Finding:** Electronics drives highest revenue, but Accessories has best profit margin.
 
 ### 3. Regional Analysis
 
 | Region | Sales | Orders | Avg Order |
-|--------|-------|--------|-----------|
-| West | $2.9M | 920 | $3,152 |
-| South | $2.7M | 890 | $3,034 |
-| North | $2.6M | 850 | $3,059 |
-| East | $2.5M | 841 | $2,973 |
+| ------ | ----- | ------ | --------- |
+| West   | $2.9M | 920    | $3,152    |
+| South  | $2.7M | 890    | $3,034    |
+| North  | $2.6M | 850    | $3,059    |
+| East   | $2.5M | 841    | $2,973    |
 
 **Key Finding:** All regions perform relatively equally, West slightly leads.
 
 ### 4. Product Performance
 
 **Top 5 Products by Sales:**
+
 1. Laptop - $1.8M
 2. Smartphone - $1.2M
 3. Monitor - $980K
@@ -507,18 +530,21 @@ e-comSalesDataAnalysis/
 ### How to Run
 
 1. **Python Analysis:**
+
    ```bash
    # Open in Jupyter Notebook or Google Colab
    jupyter notebook python_data_analysis.ipynb
    ```
 
 2. **SQL Analysis:**
+
    ```bash
    # Open in Jupyter Notebook or Google Colab
    jupyter notebook sql_data_analysis.ipynb
    ```
 
 3. **Excel Generation:**
+
    ```bash
    # Run the generator notebook
    jupyter notebook excel_generator.ipynb
@@ -532,6 +558,7 @@ e-comSalesDataAnalysis/
 ### Dependencies
 
 **Python:**
+
 ```
 pandas>=1.4.0
 numpy>=1.21.0
@@ -566,7 +593,7 @@ The analysis reveals a healthy e-commerce business with steady growth, diverse p
 Founder of [AKILI Group](https://akilig.com)  
 Data Analyst and Fullstack Developer
 
-*Passionate about turning data into actionable insights and building solutions that drive business value.*
+_Passionate about turning data into actionable insights and building solutions that drive business value._
 
 ---
 
@@ -574,5 +601,5 @@ Data Analyst and Fullstack Developer
 
 ---
 
-*Document Version: 1.0*  
-*Last Updated: February 2026*
+_Document Version: 1.0_  
+_Last Updated: February 2026_
