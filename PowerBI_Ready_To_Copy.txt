@@ -38,27 +38,27 @@ let
         {"Profit", Currency.Type}
     }),
     
-    AddYear = Table.AddColumn(ChangedTypes, "Year", each Date.Year([Order Date]), Int64.Type),
-    AddMonth = Table.AddColumn(AddYear, "Month Number", each Date.Month([Order Date]), Int64.Type),
-    AddMonthName = Table.AddColumn(AddMonth, "Month", each Date.MonthName([Order Date]), type text),
-    AddQuarter = Table.AddColumn(AddMonthName, "Quarter", each "Q" & Text.From(Date.QuarterOfYear([Order Date])), type text),
+    AddYear = Table.AddColumn(ChangedTypes, "Year", each Date.Year([#"Order Date"]), Int64.Type),
+    AddMonth = Table.AddColumn(AddYear, "Month Number", each Date.Month([#"Order Date"]), Int64.Type),
+    AddMonthName = Table.AddColumn(AddMonth, "Month", each Date.MonthName([#"Order Date"]), type text),
+    AddQuarter = Table.AddColumn(AddMonthName, "Quarter", each "Q" & Text.From(Date.QuarterOfYear([#"Order Date"])), type text),
     AddYearQuarter = Table.AddColumn(AddQuarter, "Year-Quarter", each Text.From([Year]) & " " & [Quarter], type text),
-    AddDayOfWeek = Table.AddColumn(AddYearQuarter, "Day of Week", each Date.DayOfWeekName([Order Date]), type text),
-    AddWeekNum = Table.AddColumn(AddDayOfWeek, "Week Number", each Date.WeekOfYear([Order Date]), Int64.Type),
-    AddProfitMargin = Table.AddColumn(AddWeekNum, "Profit Margin %", each [Profit] / [Sales] * 100, type number),
+    AddDayOfWeek = Table.AddColumn(AddYearQuarter, "Day of Week", each Date.DayOfWeekName([#"Order Date"]), type text),
+    AddWeekNum = Table.AddColumn(AddDayOfWeek, "Week Number", each Date.WeekOfYear([#"Order Date"]), Int64.Type),
+    AddProfitMargin = Table.AddColumn(AddWeekNum, "Profit Margin", each [Profit] / [Sales] * 100, type number),
     AddUnitPrice = Table.AddColumn(AddProfitMargin, "Unit Price", each [Sales] / [Quantity], Currency.Type),
     AddOrderID = Table.AddIndexColumn(AddUnitPrice, "Order ID", 1001, 1, Int64.Type),
     
     AddPerfClass = Table.AddColumn(AddOrderID, "Performance", each 
-        if [Profit Margin %] >= 25 then "Excellent"
-        else if [Profit Margin %] >= 15 then "Good"
-        else if [Profit Margin %] >= 10 then "Average"
+        if [#"Profit Margin"] >= 25 then "Excellent"
+        else if [#"Profit Margin"] >= 15 then "Good"
+        else if [#"Profit Margin"] >= 10 then "Average"
         else "Below Average", type text),
     
     FinalTable = Table.ReorderColumns(AddPerfClass,{
         "Order ID", "Order Date", "Year", "Month Number", "Month", "Quarter", 
         "Year-Quarter", "Day of Week", "Week Number", "Product Name", "Category", 
-        "Region", "Quantity", "Sales", "Profit", "Profit Margin %", "Unit Price", "Performance"
+        "Region", "Quantity", "Sales", "Profit", "Profit Margin", "Unit Price", "Performance"
     })
 in
     FinalTable
@@ -151,7 +151,7 @@ Average Profit Per Order = DIVIDE([Total Profit], [Total Orders], 0)
 
 --------------------------------------------------------------------------------
 
-Profit Margin % = DIVIDE([Total Profit], [Total Sales], 0) * 100
+Profit Margin Pct = DIVIDE([Total Profit], [Total Sales], 0) * 100
 
 --------------------------------------------------------------------------------
 
@@ -260,11 +260,11 @@ Region Rank = RANKX(ALL(Sales[Region]), [Total Sales], , DESC, DENSE)
 
 --------------------------------------------------------------------------------
 
-Sales Contribution % = DIVIDE([Total Sales], CALCULATE([Total Sales], ALL(Sales)), 0) * 100
+Sales Contribution Pct = DIVIDE([Total Sales], CALCULATE([Total Sales], ALL(Sales)), 0) * 100
 
 --------------------------------------------------------------------------------
 
-Profit Contribution % = DIVIDE([Total Profit], CALCULATE([Total Profit], ALL(Sales)), 0) * 100
+Profit Contribution Pct = DIVIDE([Total Profit], CALCULATE([Total Profit], ALL(Sales)), 0) * 100
 
 
 ================================================================================
@@ -279,7 +279,7 @@ Sales vs Target = [Total Sales] - [Sales Target]
 
 --------------------------------------------------------------------------------
 
-Sales vs Target % = DIVIDE([Total Sales] - [Sales Target], [Sales Target], 0) * 100
+Sales vs Target Pct = DIVIDE([Total Sales] - [Sales Target], [Sales Target], 0) * 100
 
 --------------------------------------------------------------------------------
 
@@ -297,7 +297,7 @@ SWITCH(
 --------------------------------------------------------------------------------
 
 Margin Performance = 
-VAR Margin = [Profit Margin %]
+VAR Margin = [Profit Margin Pct]
 RETURN
 SWITCH(
     TRUE(),
@@ -367,7 +367,7 @@ High Value Orders = CALCULATE(COUNTROWS(Sales), Sales[Sales] >= 5000)
 
 --------------------------------------------------------------------------------
 
-High Value Orders % = DIVIDE([High Value Orders], [Total Orders], 0) * 100
+High Value Orders Pct = DIVIDE([High Value Orders], [Total Orders], 0) * 100
 
 
 ================================================================================
@@ -377,12 +377,12 @@ QUICK REFERENCE - ESSENTIAL MEASURES (Start with these 10)
 1. Total Sales = SUM(Sales[Sales])
 2. Total Profit = SUM(Sales[Profit])
 3. Total Orders = COUNTROWS(Sales)
-4. Profit Margin % = DIVIDE([Total Profit], [Total Sales], 0) * 100
+4. Profit Margin Pct = DIVIDE([Total Profit], [Total Sales], 0) * 100
 5. Average Order Value = DIVIDE([Total Sales], [Total Orders], 0)
 6. YTD Sales = TOTALYTD([Total Sales], 'Calendar'[Date])
 7. PY Sales = CALCULATE([Total Sales], SAMEPERIODLASTYEAR('Calendar'[Date]))
 8. YoY Sales Growth = DIVIDE([Total Sales] - [PY Sales], [PY Sales], 0) * 100
-9. Sales Contribution % = DIVIDE([Total Sales], CALCULATE([Total Sales], ALL(Sales)), 0) * 100
+9. Sales Contribution Pct = DIVIDE([Total Sales], CALCULATE([Total Sales], ALL(Sales)), 0) * 100
 10. Product Rank by Sales = RANKX(ALL(Sales[Product Name]), [Total Sales], , DESC, DENSE)
 
 
