@@ -1,0 +1,524 @@
+/* =====================================================
+   E-COMMERCE SALES DATA ANALYSIS - POWER BI TEMPLATE
+   =====================================================
+   
+   This file contains all Power Query M code, DAX measures,
+   and setup instructions for creating the Power BI dashboard.
+   
+   Author: Bienvenu Mwenyemali
+   Founder of AKILI Group (akilig.com)
+   Data Analyst and Fullstack Developer
+   
+   ===================================================== */
+
+
+/* =====================================================
+   SECTION 1: POWER QUERY M CODE
+   =====================================================
+   
+   Instructions:
+   1. Open Power BI Desktop
+   2. Go to Home > Transform Data
+   3. Click "Advanced Editor"
+   4. Copy and paste the code below
+   ===================================================== */
+
+// ============== SALES DATA TABLE ==============
+let
+    // Load the CSV file
+    Source = Csv.Document(File.Contents("ecommerce_sales_data.csv"),[Delimiter=",", Encoding=1252, QuoteStyle=QuoteStyle.None]),
+    
+    // Promote headers
+    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    
+    // Change column types
+    ChangedTypes = Table.TransformColumnTypes(PromotedHeaders,{
+        {"Order Date", type date}, 
+        {"Product Name", type text}, 
+        {"Category", type text}, 
+        {"Region", type text}, 
+        {"Quantity", Int64.Type}, 
+        {"Sales", type number}, 
+        {"Profit", type number}
+    }),
+    
+    // Add calculated columns
+    AddYear = Table.AddColumn(ChangedTypes, "Year", each Date.Year([Order Date]), Int64.Type),
+    AddMonth = Table.AddColumn(AddYear, "Month", each Date.Month([Order Date]), Int64.Type),
+    AddMonthName = Table.AddColumn(AddMonth, "Month Name", each Date.MonthName([Order Date]), type text),
+    AddQuarter = Table.AddColumn(AddMonthName, "Quarter", each "Q" & Text.From(Date.QuarterOfYear([Order Date])), type text),
+    AddDayOfWeek = Table.AddColumn(AddQuarter, "Day of Week", each Date.DayOfWeekName([Order Date]), type text),
+    AddWeekNum = Table.AddColumn(AddDayOfWeek, "Week Number", each Date.WeekOfYear([Order Date]), Int64.Type),
+    
+    // Add profit margin
+    AddProfitMargin = Table.AddColumn(AddWeekNum, "Profit Margin %", each [Profit] / [Sales] * 100, type number),
+    
+    // Add unit price
+    AddUnitPrice = Table.AddColumn(AddProfitMargin, "Unit Price", each [Sales] / [Quantity], type number),
+    
+    // Add unit profit
+    AddUnitProfit = Table.AddColumn(AddUnitPrice, "Unit Profit", each [Profit] / [Quantity], type number),
+    
+    // Add Order ID (row index)
+    AddIndex = Table.AddIndexColumn(AddUnitProfit, "Order ID", 1, 1, Int64.Type),
+    
+    // Reorder columns
+    ReorderedColumns = Table.ReorderColumns(AddIndex,{"Order ID", "Order Date", "Year", "Month", "Month Name", "Quarter", "Day of Week", "Week Number", "Product Name", "Category", "Region", "Quantity", "Sales", "Profit", "Profit Margin %", "Unit Price", "Unit Profit"})
+in
+    ReorderedColumns
+
+
+// ============== CALENDAR/DATE TABLE ==============
+let
+    // Get min and max dates from Sales table
+    MinDate = List.Min(Sales[Order Date]),
+    MaxDate = List.Max(Sales[Order Date]),
+    
+    // Generate date range
+    DateList = List.Dates(MinDate, Duration.Days(MaxDate - MinDate) + 1, #duration(1, 0, 0, 0)),
+    
+    // Convert to table
+    DateTable = Table.FromList(DateList, Splitter.SplitByNothing(), {"Date"}, null, ExtraValues.Error),
+    
+    // Change type to date
+    ChangedType = Table.TransformColumnTypes(DateTable,{{"Date", type date}}),
+    
+    // Add date attributes
+    AddYear = Table.AddColumn(ChangedType, "Year", each Date.Year([Date]), Int64.Type),
+    AddMonth = Table.AddColumn(AddYear, "Month", each Date.Month([Date]), Int64.Type),
+    AddMonthName = Table.AddColumn(AddMonth, "Month Name", each Date.MonthName([Date]), type text),
+    AddQuarter = Table.AddColumn(AddMonthName, "Quarter", each "Q" & Text.From(Date.QuarterOfYear([Date])), type text),
+    AddYearQuarter = Table.AddColumn(AddQuarter, "Year-Quarter", each Text.From([Year]) & "-" & [Quarter], type text),
+    AddYearMonth = Table.AddColumn(AddYearQuarter, "Year-Month", each Text.From([Year]) & "-" & Text.PadStart(Text.From([Month]), 2, "0"), type text),
+    AddWeekday = Table.AddColumn(AddYearMonth, "Weekday", each Date.DayOfWeekName([Date]), type text),
+    AddDayOfWeek = Table.AddColumn(AddWeekday, "Day of Week Number", each Date.DayOfWeek([Date]), Int64.Type),
+    AddIsWeekend = Table.AddColumn(AddDayOfWeek, "Is Weekend", each if Date.DayOfWeek([Date]) >= 5 then true else false, type logical),
+    
+    // Sort by Date
+    SortedRows = Table.Sort(AddIsWeekend,{{"Date", Order.Ascending}})
+in
+    SortedRows
+
+
+// ============== PRODUCTS DIMENSION TABLE ==============
+let
+    Source = Sales,
+    DistinctProducts = Table.Distinct(Table.SelectColumns(Source, {"Product Name", "Category"})),
+    AddIndex = Table.AddIndexColumn(DistinctProducts, "Product ID", 1, 1, Int64.Type),
+    ReorderedColumns = Table.ReorderColumns(AddIndex,{"Product ID", "Product Name", "Category"})
+in
+    ReorderedColumns
+
+
+// ============== REGIONS DIMENSION TABLE ==============
+let
+    Source = Sales,
+    DistinctRegions = Table.Distinct(Table.SelectColumns(Source, {"Region"})),
+    AddIndex = Table.AddIndexColumn(DistinctRegions, "Region ID", 1, 1, Int64.Type),
+    ReorderedColumns = Table.ReorderColumns(AddIndex,{"Region ID", "Region"})
+in
+    ReorderedColumns
+
+
+// ============== CATEGORIES DIMENSION TABLE ==============
+let
+    Source = Sales,
+    DistinctCategories = Table.Distinct(Table.SelectColumns(Source, {"Category"})),
+    AddIndex = Table.AddIndexColumn(DistinctCategories, "Category ID", 1, 1, Int64.Type),
+    ReorderedColumns = Table.ReorderColumns(AddIndex,{"Category ID", "Category"})
+in
+    ReorderedColumns
+
+
+
+/* =====================================================
+   SECTION 2: DAX MEASURES
+   =====================================================
+   
+   Instructions:
+   1. In Power BI, go to "Model" view
+   2. Create a new table called "Measures"
+   3. Add each measure below by right-clicking on the Measures table
+      and selecting "New Measure"
+   ===================================================== */
+
+
+// ============== BASIC MEASURES ==============
+
+Total Sales = SUM(Sales[Sales])
+
+Total Profit = SUM(Sales[Profit])
+
+Total Quantity = SUM(Sales[Quantity])
+
+Total Orders = COUNTROWS(Sales)
+
+Average Order Value = AVERAGE(Sales[Sales])
+
+Average Profit = AVERAGE(Sales[Profit])
+
+Profit Margin % = DIVIDE([Total Profit], [Total Sales], 0) * 100
+
+
+// ============== TIME INTELLIGENCE MEASURES ==============
+
+YTD Sales = TOTALYTD([Total Sales], 'Calendar'[Date])
+
+YTD Profit = TOTALYTD([Total Profit], 'Calendar'[Date])
+
+MTD Sales = TOTALMTD([Total Sales], 'Calendar'[Date])
+
+QTD Sales = TOTALQTD([Total Sales], 'Calendar'[Date])
+
+Previous Year Sales = CALCULATE([Total Sales], SAMEPERIODLASTYEAR('Calendar'[Date]))
+
+Previous Year Profit = CALCULATE([Total Profit], SAMEPERIODLASTYEAR('Calendar'[Date]))
+
+YoY Sales Growth = 
+VAR CurrentYearSales = [Total Sales]
+VAR PreviousYearSales = [Previous Year Sales]
+RETURN
+DIVIDE(CurrentYearSales - PreviousYearSales, PreviousYearSales, 0) * 100
+
+YoY Sales Growth % = 
+VAR Growth = [YoY Sales Growth]
+RETURN
+IF(ISBLANK(Growth), BLANK(), FORMAT(Growth / 100, "0.0%"))
+
+Previous Month Sales = CALCULATE([Total Sales], DATEADD('Calendar'[Date], -1, MONTH))
+
+MoM Sales Growth = 
+VAR CurrentMonthSales = [Total Sales]
+VAR PrevMonthSales = [Previous Month Sales]
+RETURN
+DIVIDE(CurrentMonthSales - PrevMonthSales, PrevMonthSales, 0) * 100
+
+Rolling 3 Month Sales = 
+CALCULATE(
+    [Total Sales],
+    DATESINPERIOD('Calendar'[Date], MAX('Calendar'[Date]), -3, MONTH)
+)
+
+Rolling 12 Month Sales = 
+CALCULATE(
+    [Total Sales],
+    DATESINPERIOD('Calendar'[Date], MAX('Calendar'[Date]), -12, MONTH)
+)
+
+
+// ============== RANKING MEASURES ==============
+
+Product Sales Rank = 
+RANKX(
+    ALL(Products[Product Name]),
+    [Total Sales],
+    ,
+    DESC,
+    DENSE
+)
+
+Category Sales Rank = 
+RANKX(
+    ALL(Categories[Category]),
+    [Total Sales],
+    ,
+    DESC,
+    DENSE
+)
+
+Region Sales Rank = 
+RANKX(
+    ALL(Regions[Region]),
+    [Total Sales],
+    ,
+    DESC,
+    DENSE
+)
+
+
+// ============== CONTRIBUTION/SHARE MEASURES ==============
+
+Sales % of Total = 
+DIVIDE(
+    [Total Sales],
+    CALCULATE([Total Sales], ALL(Sales)),
+    0
+) * 100
+
+Profit % of Total = 
+DIVIDE(
+    [Total Profit],
+    CALCULATE([Total Profit], ALL(Sales)),
+    0
+) * 100
+
+Category Sales % = 
+DIVIDE(
+    [Total Sales],
+    CALCULATE([Total Sales], ALLEXCEPT(Sales, Sales[Category])),
+    0
+) * 100
+
+
+// ============== PERFORMANCE INDICATORS ==============
+
+Sales KPI Status = 
+VAR CurrentSales = [Total Sales]
+VAR TargetSales = [Previous Year Sales] * 1.1  // 10% growth target
+RETURN
+SWITCH(
+    TRUE(),
+    CurrentSales >= TargetSales, "Above Target",
+    CurrentSales >= TargetSales * 0.9, "On Track",
+    "Below Target"
+)
+
+Performance Band = 
+VAR ProfitMargin = [Profit Margin %]
+RETURN
+SWITCH(
+    TRUE(),
+    ProfitMargin >= 25, "Excellent",
+    ProfitMargin >= 15, "Good",
+    ProfitMargin >= 10, "Average",
+    "Below Average"
+)
+
+
+// ============== CUMULATIVE MEASURES ==============
+
+Cumulative Sales = 
+CALCULATE(
+    [Total Sales],
+    FILTER(
+        ALLSELECTED('Calendar'[Date]),
+        'Calendar'[Date] <= MAX('Calendar'[Date])
+    )
+)
+
+Running Total Sales = 
+CALCULATE(
+    [Total Sales],
+    FILTER(
+        ALL('Calendar'),
+        'Calendar'[Date] <= MAX('Calendar'[Date])
+    )
+)
+
+
+// ============== STATISTICAL MEASURES ==============
+
+Sales Standard Deviation = STDEV.P(Sales[Sales])
+
+Sales Variance = VAR.P(Sales[Sales])
+
+Min Sales = MIN(Sales[Sales])
+
+Max Sales = MAX(Sales[Sales])
+
+Sales Range = [Max Sales] - [Min Sales]
+
+Median Sales = MEDIAN(Sales[Sales])
+
+
+// ============== CONDITIONAL MEASURES ==============
+
+High Value Orders = 
+CALCULATE(
+    COUNTROWS(Sales),
+    Sales[Sales] >= 5000
+)
+
+High Value Orders % = 
+DIVIDE([High Value Orders], [Total Orders], 0) * 100
+
+Orders Above Average = 
+VAR AvgSales = AVERAGE(Sales[Sales])
+RETURN
+CALCULATE(
+    COUNTROWS(Sales),
+    Sales[Sales] > AvgSales
+)
+
+
+// ============== DYNAMIC TITLE/TEXT MEASURES ==============
+
+Selected Category = 
+IF(
+    ISFILTERED(Categories[Category]),
+    SELECTEDVALUE(Categories[Category], "Multiple Categories"),
+    "All Categories"
+)
+
+Selected Region = 
+IF(
+    ISFILTERED(Regions[Region]),
+    SELECTEDVALUE(Regions[Region], "Multiple Regions"),
+    "All Regions"
+)
+
+Dashboard Title = 
+"E-Commerce Sales Dashboard - " & [Selected Category] & " | " & [Selected Region]
+
+
+
+/* =====================================================
+   SECTION 3: POWER BI DASHBOARD SETUP INSTRUCTIONS
+   ===================================================== */
+
+/*
+DASHBOARD PAGE STRUCTURE:
+=========================
+
+PAGE 1: Executive Summary Dashboard
+---------------------------------------
+Components:
+1. KPI Cards (Top Row):
+   - Total Sales (card visual)
+   - Total Profit (card visual)
+   - Total Orders (card visual)
+   - Profit Margin % (card visual with gauge)
+
+2. Charts Section:
+   - Sales by Category (Donut chart)
+   - Sales by Region (Bar chart)
+   - Monthly Sales Trend (Line chart)
+   - Top 5 Products (Horizontal bar chart)
+
+3. Filters/Slicers:
+   - Year slicer
+   - Quarter slicer
+   - Category slicer
+   - Region slicer
+
+4. Data Table:
+   - Top 10 orders by sales
+
+
+PAGE 2: Sales Analysis
+---------------------------------------
+Components:
+1. Sales Trend Analysis:
+   - Monthly sales line chart with YoY comparison
+   - Quarterly sales bar chart
+
+2. Category Deep Dive:
+   - Sales by category (treemap)
+   - Category performance table with conditional formatting
+
+3. Product Analysis:
+   - Product sales matrix
+   - Product ranking table
+
+
+PAGE 3: Regional Performance
+---------------------------------------
+Components:
+1. Map Visual:
+   - Filled map showing sales by region (if geographic data available)
+
+2. Regional Metrics:
+   - Region comparison bar chart
+   - Region sales contribution pie chart
+
+3. Region Detail Table:
+   - Full regional metrics table
+
+
+PAGE 4: Trend Analysis
+---------------------------------------
+Components:
+1. Time Intelligence:
+   - YTD vs PYTD comparison
+   - Year-over-Year growth chart
+   - Month-over-Month waterfall chart
+
+2. Forecasting:
+   - Sales forecast line chart (using Power BI analytics)
+
+
+PAGE 5: Detailed Data
+---------------------------------------
+Components:
+1. Full Data Table:
+   - All sales data with search and filter
+   - Export functionality
+
+2. Summary Statistics:
+   - Statistical measures cards
+
+
+NAVIGATION SETUP:
+-----------------
+1. Create buttons for navigation between pages
+2. Use Bookmarks for interactive navigation
+3. Add page navigator visual if available
+
+
+COLOR THEME:
+------------
+Primary: #2F5496 (Blue)
+Secondary: #4472C4 (Light Blue)
+Accent: #ED7D31 (Orange)
+Success: #70AD47 (Green)
+Warning: #FFC000 (Yellow)
+Danger: #C00000 (Red)
+Background: #F2F2F2 (Light Gray)
+
+
+CONDITIONAL FORMATTING:
+-----------------------
+1. Profit Margin %:
+   - Green: >= 25%
+   - Yellow: 15-25%
+   - Light Yellow: 10-15%
+   - Red: < 10%
+
+2. YoY Growth:
+   - Green: Positive growth
+   - Red: Negative growth
+
+3. Sales Performance:
+   - Data bars for sales columns
+   - Icons for performance indicators
+
+*/
+
+
+
+/* =====================================================
+   SECTION 4: RELATIONSHIP MODEL
+   ===================================================== */
+
+/*
+TABLE RELATIONSHIPS:
+====================
+
+Sales[Order Date] -> Calendar[Date] (Many to One)
+Sales[Product Name] -> Products[Product Name] (Many to One)
+Sales[Category] -> Categories[Category] (Many to One)
+Sales[Region] -> Regions[Region] (Many to One)
+
+STAR SCHEMA:
+------------
+            [Calendar]
+                |
+                |
+[Products] -- [Sales] -- [Regions]
+                |
+                |
+           [Categories]
+
+*/
+
+
+
+/* =====================================================
+   ABOUT THE AUTHOR
+   =====================================================
+
+   Bienvenu Mwenyemali
+   Founder of AKILI Group (https://akilig.com)
+   Data Analyst and Fullstack Developer
+
+   ===================================================== */
