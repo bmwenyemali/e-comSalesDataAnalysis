@@ -1,0 +1,34 @@
+{
+  "name": "AKILI E-Commerce Theme",
+  "dataColors": [
+    "#2F5496",
+    "#70AD47",
+    "#4472C4",
+    "#ED7D31",
+    "#5B9BD5",
+    "#7030A0",
+    "#FFC000",
+    "#C00000"
+  ],
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#FFFFFF" } },
+            "transparency": 0
+          }
+        ],
+        "visualHeader": [{ "show": true }],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#EAEAEA" } },
+            "radius": 5
+          }
+        ]
+      }
+    }
+  }
+}
